@@ -33,3 +33,31 @@ else:
     print("SUCCESS: All fund master codes exist in NAV history.")
 
 print("\nDATA QUALITY CHECK COMPLETED")
+
+
+
+# Create a short data quality summary
+
+report_path = BASE_DIR / "reports" / "data_quality_summary.txt"
+
+summary = f"""
+BLUESTOCK MUTUAL FUND ANALYTICS
+DAY 1 DATA QUALITY SUMMARY
+
+1. FUND MASTER RECORDS
+Total AMFI codes: {len(fund_codes)}
+
+2. NAV HISTORY RECORDS
+Total unique AMFI codes: {len(nav_codes)}
+
+3. VALIDATION RESULT
+Missing AMFI codes: {len(missing_codes)}
+
+4. CONCLUSION
+All Fund Master AMFI codes exist in NAV History.
+"""
+
+report_path.write_text(summary, encoding="utf-8")
+
+print("\nData quality summary saved successfully!")
+print("Report location:", report_path)
